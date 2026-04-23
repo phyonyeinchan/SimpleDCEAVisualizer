@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple DCEA Visualizer</title>
+    <meta name="description" content="An interactive tool to visualize Distributional Cost-Effectiveness Analysis (DCEA) results for health interventions." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <h1>Simple DCEA Visualizer</h1>
+        <p class="subtitle">Explore cost‑effectiveness across population strata</p>
+    </header>
+    <section class="explanation">
+        <p>This interactive visualizer demonstrates Distributional Cost‑Effectiveness Analysis (DCEA) in a simple, understandable way. It is intended solely for educational purposes and does not constitute medical advice. The data shown are illustrative examples to help the public and professionals grasp how costs and health outcomes can vary across population groups.</p>
+    </section>
+    <main class="container">
+        <section class="controls">
+            <label for="interventionSelect">Intervention:</label>
+            <select id="interventionSelect">
+                <option value="ablation">Catheter Ablation</option>
+                <option value="medical">Medical Therapy</option>
+            </select>
+            <label for="outcomeSelect">Outcome:</label>
+            <select id="outcomeSelect">
+                <option value="qalys">QALYs Gained</option>
+                <option value="cost">Cost ($)</option>
+            </select>
+        </section>
+        <section class="chart-wrapper">
+            <canvas id="dceaChart" aria-label="DCEA chart" role="img"></canvas>
+        </section>
+        <section class="summary" id="summaryBox">
+            <!-- Dynamic summary will be injected by script.js -->
+        </section>
+    </main>
+    <footer class="footer">
+        <p>© 2026 Simple DCEA Visualizer – Developed by Dr. Phyonyeinchan</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

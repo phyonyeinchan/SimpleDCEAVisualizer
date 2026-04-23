@@ -1,0 +1,254 @@
+/* style.css */
+/* Bright, hopeful, solid-inspired design */
+
+:root {
+  /* Color palette */
+  --primary: #009688; /* teal – hopeful */
+  --primary-light: #4fb3bf;
+  --primary-dark: #00675b;
+  --background: #f5f9ff; /* very light sky */
+  --surface: #ffffff; /* solid white cards */
+  --text-primary: #212121; /* dark text for readability */
+  --text-secondary: #555555;
+  --radius: 12px;
+  --spacing: 1rem;
+  --font-family: 'Inter', sans-serif;
+  --shadow: rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; margin:0; padding:0; }
+
+html, body {
+  height: 100%;
+  font-family: var(--font-family);
+  background: var(--background);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+header.header {
+  padding: var(--spacing);
+  text-align: center;
+  background: var(--primary-light);
+  color: #fff;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+header.header h1 { font-size: 2.4rem; margin-bottom: 0.4rem; }
+header.header .subtitle { font-size: 1rem; opacity: 0.9; }
+
+.main.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 var(--spacing);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+section.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  background: var(--surface);
+  padding: var(--spacing);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+section.controls label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+section.controls select {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--primary-light);
+  background: #fff;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2210%22%20height%3D%225%22%20viewBox%3D%220%200%2010%205%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M0%200l5%205%205-5z%22%20fill%3D%22%23009688%22/%3E%3C/svg%3E');
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  background-size: 0.6rem;
+}
+
+section.chart-wrapper {
+  background: var(--surface);
+  padding: var(--spacing);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+canvas#dceaChart { width: 100% !important; max-height: 500px; }
+
+section.summary {
+  background: var(--surface);
+  padding: var(--spacing);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px var(--shadow);
+  font-size: 0.95rem;
+}
+
+footer.footer {
+  text-align: center;
+  padding: var(--spacing);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background: var(--primary-light);
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header.header h1 { font-size: 2rem; }
+  .container { margin: 1rem; }
+  section.controls { flex-direction: column; align-items: stretch; }
+}
+
+/* Micro‑animations */
+section.controls select, button {
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+section.controls select:hover, button:hover {
+  background: var(--primary-light);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Global styling – premium dark theme with glassmorphism */
+
+:root {
+  --primary-hue: 210; /* blueish */
+  --primary: hsl(var(--primary-hue), 80%, 60%);
+  --background: hsl(220, 10%, 6%);
+  --surface: hsla(220, 10%, 12%, 0.85);
+  --text-primary: hsl(0, 0%, 95%);
+  --text-secondary: hsl(0, 0%, 70%);
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --radius: 12px;
+  --spacing: 1rem;
+  --font-family: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-family);
+  background: var(--background);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+header.header {
+  padding: var(--spacing);
+  text-align: center;
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+header.header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.4rem;
+  color: var(--primary);
+}
+
+header.header .subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.main.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 var(--spacing);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+section.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  background: var(--surface);
+  padding: var(--spacing);
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+}
+
+section.controls label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+section.controls select {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2210%22%20height%3D%225%22%20viewBox%3D%220%200%2010%205%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M0%200l5%205%205-5z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E');
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  background-size: 0.6rem;
+}
+
+section.chart-wrapper {
+  background: var(--surface);
+  padding: var(--spacing);
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+canvas#dceaChart {
+  width: 100% !important;
+  max-height: 500px;
+}
+
+section.summary {
+  background: var(--surface);
+  padding: var(--spacing);
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+  font-size: 0.95rem;
+}
+
+footer.footer {
+  text-align: center;
+  padding: var(--spacing);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border-top: 1px solid var(--glass-border);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header.header h1 { font-size: 1.8rem; }
+  .container { margin: 1rem; }
+  section.controls { flex-direction: column; align-items: stretch; }
+}
+
+/* Micro‑animations */
+section.controls select, button {
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+section.controls select:hover, button:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-2px);
+}
