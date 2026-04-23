@@ -1,0 +1,20 @@
+{
+  "name": "simple-dcea-visualizer",
+  "version": "1.0.0",
+  "description": "An interactive tool to visualize Distributional Cost-Effectiveness Analysis (DCEA) results for health interventions",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve ./",
+    "start": "npx serve ./"
+  },
+  "keywords": [
+    "dcea",
+    "health-economics",
+    "visualization"
+  ],
+  "author": "Dr. Phyonyeinchan",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
